@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Chinese Flashcards - Bright Colors</title>
+
+<style>
+body{
+    font-family: Arial, "Microsoft YaHei";
+    text-align:center;
+    background:#f0f8ff;
+}
+
+h2{
+    font-size:40px;
+}
+
+.card{
+    width:520px;
+    height:320px;
+    margin:60px auto;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.word{
+    font-size:80px;
+    font-weight:bold;
+    color:white;
+}
+
+.pinyin{
+    font-size:32px;
+    color:white;
+    margin-top:10px;
+}
+
+.meaning{
+    font-size:30px;
+    color:white;
+    margin-top:10px;
+}
+
+button{
+    padding:14px 26px;
+    margin:12px;
+    border:none;
+    border-radius:10px;
+    background:#3498db;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2c80b4;
+}
+</style>
+</head>
+
+<body>
+<h2>Vocabulary Flashcards</h2>
+
+<div class="card" id="card" onclick="flipCard()">
+    <div class="word" id="word"></div>
+    <div id="back" style="display:none">
+        <div class="pinyin" id="pinyin"></div>
+        <div class="meaning" id="meaning"></div>
+    </div>
+</div>
+
+<button onclick="prevCard()">Previous</button>
+<button onclick="nextCard()">Next</button>
+<button onclick="randomCard()">Random</button>
+
+<script>
+let cards = [
+{word:"学",pinyin:"xué",meaning:"study",color:"#1abc9c"},
+{word:"英语",pinyin:"yīng yǔ",meaning:"English",color:"#2ecc71"},
+{word:"阿拉伯语",pinyin:"ā lā bó yǔ",meaning:"Arabic",color:"#3498db"},
+{word:"俄语",pinyin:"é yǔ",meaning:"Russian",color:"#9b59b6"},
+{word:"法语",pinyin:"fǎ yǔ",meaning:"French",color:"#e74c3c"},
+{word:"韩国语",pinyin:"hán guó yǔ",meaning:"Korean",color:"#e67e22"},
+{word:"日语",pinyin:"rì yǔ",meaning:"Japanese",color:"#f1c40f"},
+{word:"西班牙语",pinyin:"xī bān yá yǔ",meaning:"Spanish",color:"#16a085"},
+{word:"去",pinyin:"qù",meaning:"go",color:"#27ae60"},
+{word:"对",pinyin:"duì",meaning:"correct / toward",color:"#2980b9"},
+{word:"邮局",pinyin:"yóu jú",meaning:"post office",color:"#8e44ad"},
+{word:"寄",pinyin:"jì",meaning:"send (mail)",color:"#c0392b"},
+{word:"信",pinyin:"xìn",meaning:"letter",color:"#d35400"},
+{word:"银行",pinyin:"yín háng",meaning:"bank",color:"#f39c12"},
+{word:"取",pinyin:"qǔ",meaning:"take / withdraw",color:"#16a085"},
+{word:"钱",pinyin:"qián",meaning:"money",color:"#2ecc71"},
+{word:"明天",pinyin:"míng tiān",meaning:"tomorrow",color:"#3498db"},
+{word:"见",pinyin:"jiàn",meaning:"see / meet",color:"#9b59b6"},
+{word:"六",pinyin:"liù",meaning:"six",color:"#e74c3c"},
+{word:"七",pinyin:"qī",meaning:"seven",color:"#e67e22"},
+{word:"九",pinyin:"jiǔ",meaning:"nine",color:"#f1c40f"},
+{word:"你好",pinyin:"nǐ hǎo",meaning:"hello",color:"#1abc9c"},
+{word:"北京",pinyin:"běi jīng",meaning:"Beijing",color:"#2ecc71"},
+{word:"哥哥",pinyin:"gē ge",meaning:"older brother",color:"#3498db"},
+{word:"弟弟",pinyin:"dì di",meaning:"younger brother",color:"#9b59b6"},
+{word:"姐姐",pinyin:"jiě jie",meaning:"older sister",color:"#e74c3c"},
+{word:"妹妹",pinyin:"mèi mei",meaning:"younger sister",color:"#e67e22"},
+{word:"汉语",pinyin:"hàn yǔ",meaning:"Chinese language",color:"#f1c40f"},
+{word:"他",pinyin:"tā",meaning:"he",color:"#16a085"},
+{word:"她",pinyin:"tā",meaning:"she",color:"#2ecc71"},
+{word:"难",pinyin:"nán",meaning:"difficult",color:"#3498db"},
+{word:"忙",pinyin:"máng",meaning:"busy",color:"#9b59b6"},
+{word:"太",pinyin:"tài",meaning:"too / very",color:"#e74c3c"},
+{word:"白",pinyin:"bái",meaning:"white",color:"#f1c40f"},
+{word:"日",pinyin:"rì",meaning:"sun / day",color:"#1abc9c"}
+];
+
+let index=0;
+let flipped=false;
+
+function showCard(){
+    let card = cards[index];
+    document.getElementById("card").style.backgroundColor = card.color;
+    document.getElementById("word").innerText = card.word;
+    document.getElementById("pinyin").innerText = card.pinyin;
+    document.getElementById("meaning").innerText = card.meaning;
+}
+
+function flipCard(){
+    flipped=!flipped;
+    document.getElementById("back").style.display = flipped?"block":"none";
+}
+
+function nextCard(){
+    index=(index+1)%cards.length;
+    flipped=false;
+    document.getElementById("back").style.display="none";
+    showCard();
+}
+
+function prevCard(){
+    index=(index-1+cards.length)%cards.length;
+    flipped=false;
+    document.getElementById("back").style.display="none";
+    showCard();
+}
+
+function randomCard(){
+    index=Math.floor(Math.random()*cards.length);
+    flipped=false;
+    document.getElementById("back").style.display="none";
+    showCard();
+}
+
+// 空格翻卡
+document.addEventListener('keydown', function(event){
+    if(event.code==='Space'){
+        flipCard();
+        event.preventDefault();
+    }
+});
+
+showCard();
+</script>
+
+</body>
+</html>
